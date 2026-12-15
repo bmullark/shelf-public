@@ -1,6 +1,17 @@
 # Shelf
 
-A collaborative life planner. Create tasks, lists, events and projects, share them with others for joint collaboration or encouragement. Full workout player, logger and planner as workouts are just lists of exercises. As well as a personal trainer client management tool as an entry path for new users. iOS/Android (Expo), web (React) and a Node/MongoDB API
+Yeah yeah yeah yet another to do list app. It seems everyone has built their own household admin or gym planner app. This is different, this is both! It's also collaborative, everything you do or commit to can be shared with others, if you want it to be. 
+
+The core concept is that everything anyone does is an item on a list. A workout programme is a list of planned sessions, a session is a list of exercises. An item belongs on a shopping list, completing that shopping list is a task on a to do list. 
+
+The motivation formed out of a few life issues: 
+  - Household organisation: Myself and my partner would forever text to add something to a shopping list, which wouldnt be noticed till the other person is home. Or we'd both go to the shop on the way home and we'd end up with two of everything. So my shopping list is a living shared list, either of us can update it and see what's on it in real time. 
+  - Physio plans on an excel sheet: My physio would give me plans on an excel spreadsheet, which is handy for keeping logs, but annoying to use while in the gym. So now there's a full workout builder with a bank of exercises. My physio can build a workout through the app and assign it to me. He can see when I complete a workout and track my progress. 
+  - ADHD struggles: like many with ADHD I have infinite projects that get periods of focus then left by the wayside before completion. I also work well with schedules, but hate committing to a fixed schedule. I train bjj and go to the gym, I have apps I want to build and songs I want to produce. I take piano lessons and Italian lessons. I like to feel how my body is before committing to training, so usually take that day by day, but some things .e.g piano lessons are at fixed times. The daily and weekly planners allow me to visualise my time, what I want to get done during a week, and fit in what I want when I want with a lot of flexibility to change.  
+
+The result falls somewhere between Jira, Notion, Splitwise, and whatever your favourite gym app is. 
+
+iOS/Android (Expo), web (React) and a Node/MongoDB API
 in one TypeScript monorepo.
 
 ## What it does

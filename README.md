@@ -15,22 +15,51 @@ iOS/Android (Expo), web (React) and a Node/MongoDB API
 in one TypeScript monorepo.
 
 ## What it does
+Shelf puts the things that compete for your day (chores, errands, projects,
+plans with friends, training) in one place, and then helps you decide what to do
+today. The phone app is for capturing things and getting them done. The web app is
+for sitting down to plan.
 
-- **Today:** a daily plan pulled from every list: tasks, household chores, events
-  and the next workout. A planning loop (morning or evening reminder, rollover of
-  unfinished items, weighted suggestions) replaces per-task nagging.
-- **Lists:** to-dos, shopping, household chores with recurrence, projects with
-  deadlines, hobbies with weekly targets, recurring events with linked prep tasks.
-  Lists are shared with people or a household group; invitations work by link,
-  email or contact discovery (hashed phone/email).
-- **Training:** Programme → Session → Exercise, a set-by-set workout player with
-  supersets, rest timers, exercise swaps and offline queueing, plus history,
-  personal bests and progress charts.
-- **Coaching (web):** coaches invite clients (explicit accept), build programmes
-  with drag-and-drop or import a spreadsheet, assign per-client copies, book
-  appointments, and see who needs attention.
-- **Back office:** an admin panel with an audit log for account and subscription
-  changes.
+**Plan the day, not every task.** *Today* draws on all your lists: tasks, chores
+that are due, upcoming events and your next workout. You don't get a reminder for
+every task. Instead there is one planning check-in each morning or evening.
+Unfinished items carry over for review, suggestions are weighted by deadlines and
+weekly targets, and a weekly plan sets out which day each task falls on.
+
+**Lists that fit the job.** Each list type behaves differently. To-dos, shopping,
+household chores that repeat, projects with deadlines, hobbies with weekly targets
+and events all have their own list type. Events can hold people and their replies,
+prep tasks, sub-lists and a guest list. Recurring events (a lesson every Tuesday)
+can be cancelled or moved one week at a time. You can leave notes on any list or
+item for context.
+
+**Built for sharing.** Lists can be shared with a person or a group, such as a
+household, a set of friends or a team. You can invite people by link or email, or
+find contacts already on the app by matching their hashed phone number or email.
+Groups have:
+- a **kitty** for splitting costs, with balances and settle-up
+- **rotas** for taking turns on chores
+- a **family view** of who is doing what this week
+
+*Circle* is opt-in: you can share your day, week or a list with friends, who can
+cheer you on, leave a note or send a gentle nudge.
+
+**A training log that keeps up mid-set.** Training is organised as Programme →
+Session → Exercise. The workout player goes set by set, with supersets, rest
+timers and exercise swaps. It works offline and syncs when the connection returns.
+It also has a round timer for boxing and BJJ, plus history, personal bests and
+progress charts.
+
+**A portal for personal trainers (web).** Coaches can:
+- invite clients, who must accept
+- build programmes with drag and drop or import them from a spreadsheet
+- give each client their own copy of a programme
+- book appointments
+- see which clients need attention
+
+**Run like a product.** The app has an onboarding wizard, in-app bug reports that
+are triaged automatically, themeable looks and an admin panel with an audit log.
+
 
 ## Try it
 

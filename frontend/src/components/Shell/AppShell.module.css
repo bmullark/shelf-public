@@ -1,0 +1,152 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  background: var(--gradient-subtle);
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-size: 1.25rem;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.topBar {
+  display: none;
+}
+
+.menuButton {
+  display: inline-flex;
+  padding: var(--space-xs);
+  border: none;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: var(--surface-hover);
+}
+
+.overlay {
+  display: none;
+}
+
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: var(--border-width) solid var(--warning);
+  background: var(--warning-soft);
+  color: var(--text);
+  font-size: var(--font-size-sm);
+}
+
+.publicShell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.publicHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.publicNav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.publicNav a {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.publicNav a:hover {
+  color: var(--text);
+}
+
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.shortcutRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.shortcutRow dt {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.shortcutRow dd {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.shortcutRow kbd {
+  min-width: 1.4em;
+  padding: 1px 6px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-chip);
+  background: var(--surface-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .topBar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: var(--border-width) solid var(--border);
+    background: var(--surface);
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: block;
+    background: var(--scrim);
+  }
+}

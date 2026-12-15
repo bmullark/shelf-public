@@ -1,0 +1,174 @@
+@import './styles/shared.css';
+
+:root {
+  /*
+   * Theme tokens come from the active preset (packages/theme), written to
+   * :root by applyThemeCssVars: roles (--bg, --surface, --text, --accent…),
+   * shape (--radius-card, --border-width, --control-h-md…) and fonts
+   * (--font-body, --font-heading). See docs/design/theming.md.
+   *
+   * Everything below is the OLDER vocabulary, kept as aliases so existing CSS
+   * follows the theme. New CSS should use the role names directly.
+   */
+
+  /* Accent family (named after an old palette; all are the accent now) */
+  --color-teal: var(--accent);
+  --color-green: var(--accent);
+  --color-purple: var(--accent);
+  --color-mauve: var(--accent-text);
+  --color-pink: var(--danger);
+  --color-teal-dark: var(--accent-hover);
+  --color-green-dark: var(--accent-hover);
+  --color-purple-dark: var(--accent-hover);
+  --color-mauve-dark: var(--accent);
+  --color-pink-dark: var(--danger);
+  --color-teal-light: var(--accent-soft);
+  --color-green-light: var(--accent-soft);
+  --color-purple-light: var(--accent-soft);
+  --color-mauve-light: var(--accent-soft);
+  --color-pink-light: var(--danger-soft);
+
+  --color-white: var(--text);
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--surface-raised);
+  --color-bg-tertiary: var(--surface-hover);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-muted);
+  --color-text-muted: var(--text-subtle);
+  --color-border: var(--border-strong);
+  --color-border-light: var(--border);
+  --color-border-hover: var(--accent);
+
+  --color-success: var(--success);
+  --color-success-dark: var(--success);
+  --color-success-text: var(--success);
+  --color-error: var(--danger);
+  --color-error-dark: var(--danger);
+  --color-error-text: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  /* Spacing (follows the theme's density) */
+  --spacing-xs: var(--space-xs);
+  --spacing-sm: var(--space-sm);
+  --spacing-md: var(--space-md);
+  --spacing-lg: var(--space-lg);
+  --spacing-xl: var(--space-2xl);
+  --spacing-2xl: var(--space-3xl);
+  --spacing-3xl: var(--space-4xl);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-card);
+  --shadow-md: var(--shadow-card);
+  --shadow-green: var(--shadow-card);
+  --shadow-lg: var(--shadow-overlay);
+  --shadow-xl: var(--shadow-overlay);
+  --shadow-purple: var(--shadow-overlay);
+  --shadow-neon: 0 0 0 3px var(--accent-soft);
+
+  /* Typography */
+  --font-family: var(--font-body);
+  --font-family-mono: var(--font-mono);
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.3s ease;
+
+  --max-width-sm: 600px;
+  --max-width-md: 800px;
+  --max-width-lg: 900px;
+  --max-width-xl: 1200px;
+
+  --gradient-green-teal: var(--accent);
+  --gradient-purple-mauve: var(--accent);
+  --gradient-subtle: var(--surface);
+
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-elevated: var(--surface-raised);
+
+  --glass-bg: var(--surface);
+  --glass-bg-light: var(--surface-hover);
+  --glass-bg-dark: var(--surface-sunken);
+  --glass-border: var(--border);
+}
+
+html {
+  font-size: calc(100% * var(--font-scale, 1));
+  /* Single-weight display faces (e.g. the Jersey pixel fonts in the theme lab) must not be smeared
+     into a fake bold when a module asks for 600/700. */
+  font-synthesis-weight: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size-adjust: var(--body-size-adjust, none);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: var(--line-height-normal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-case);
+  font-size-adjust: var(--heading-size-adjust, none);
+  line-height: var(--line-height-tight);
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size-adjust: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--border-width-strong) solid var(--focus);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-sunken);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+

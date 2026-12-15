@@ -1,0 +1,38 @@
+.taskActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-left: 32px;
+}
+
+.actionButton {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.actionButton:hover {
+  background: var(--surface-sunken);
+  border-color: var(--border-strong);
+}
+
+.actionButton.closeButton {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.actionButton.closeButton:hover {
+  background: var(--danger);
+  color: var(--text-on-accent);
+}
+
+@media (max-width: 500px) {
+  .taskActions {
+    padding-left: 0;
+  }
+}

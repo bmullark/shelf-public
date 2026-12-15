@@ -1,0 +1,135 @@
+.container {
+  max-width: var(--max-width-md, 720px);
+  margin: 0 auto;
+  padding: var(--spacing-lg, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg, 1.5rem);
+}
+
+.backLink {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.fieldset {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md, 1rem);
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs, 0.25rem);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold, 600);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.row {
+  display: flex;
+  gap: var(--spacing-md, 1rem);
+  flex-wrap: wrap;
+}
+
+.row > .field {
+  flex: 1;
+  min-width: 140px;
+}
+
+.input,
+.select,
+.textarea {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid var(--color-border);
+  background: var(--glass-bg-light);
+  color: var(--color-text);
+  font-size: var(--font-size-base, 1rem);
+  font-weight: normal;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs, 0.25rem);
+}
+
+.chip {
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full, 999px);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.chipActive {
+  composes: chip;
+  background: var(--color-purple);
+  border-color: var(--color-purple);
+  color: var(--text-on-accent);
+}
+
+.hint {
+  margin: 0;
+  font-weight: normal;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--color-error-text, var(--color-pink));
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-sm, 0.5rem);
+  justify-content: flex-end;
+}
+
+.primary {
+
+}
+
+
+.secondary {
+
+
+}
+
+.danger {
+  composes: secondary;
+  color: var(--color-pink);
+  border-color: var(--color-pink);
+}
+
+.scopeChoice {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--glass-bg);
+}
+
+.scopeText {
+  margin: 0 0 0.75rem;
+  font-weight: 500;
+}

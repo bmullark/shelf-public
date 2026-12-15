@@ -1,0 +1,42 @@
+{
+  "projectId": "8c804b73-9eb2-4eb9-b23e-075097332b53",
+  "shape": "package",
+  "pkg": "@indy-kitty/ui-primitives",
+  "globalName": "IndyKittyUI",
+  "readmeHeader": ".design-sync/conventions.md",
+  "extraEntries": ["@indy-kitty/theme"],
+  "provider": { "component": "ThemeProvider" },
+  "docsMap": {
+    "Button": "group-stubs/Button.md",
+    "IconButton": "group-stubs/IconButton.md",
+    "Fab": "group-stubs/Fab.md",
+    "Checkbox": "group-stubs/Checkbox.md",
+    "Input": "group-stubs/Input.md",
+    "SegmentedControl": "group-stubs/SegmentedControl.md",
+    "Card": "group-stubs/Card.md",
+    "Divider": "group-stubs/Divider.md",
+    "ScreenHeader": "group-stubs/ScreenHeader.md",
+    "SectionHeader": "group-stubs/SectionHeader.md",
+    "ListRow": "group-stubs/ListRow.md",
+    "EmptyState": "group-stubs/EmptyState.md",
+    "Badge": "group-stubs/Badge.md",
+    "Accordion": "group-stubs/Accordion.md",
+    "Modal": "group-stubs/Modal.md",
+    "BottomSheet": "group-stubs/BottomSheet.md",
+    "SelectModal": "group-stubs/SelectModal.md",
+    "UserAvatar": "group-stubs/UserAvatar.md",
+    "MemberAvatars": "group-stubs/MemberAvatars.md"
+  },
+  "overrides": {
+    "SelectModal": { "cardMode": "single", "primaryStory": "SingleSelect", "viewport": "420x680" },
+    "Modal": { "cardMode": "single", "primaryStory": "Confirm", "viewport": "480x420" },
+    "BottomSheet": { "cardMode": "single", "primaryStory": "Default", "viewport": "420x560" },
+    "Accordion": { "cardMode": "column" },
+    "Divider": { "cardMode": "column" },
+    "Input": { "cardMode": "column" },
+    "ListRow": { "cardMode": "column" },
+    "ScreenHeader": { "cardMode": "column" },
+    "SectionHeader": { "cardMode": "column" },
+    "SegmentedControl": { "cardMode": "column" }
+  }
+}

@@ -1,0 +1,535 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--color-text);
+}
+
+.backLink {
+  color: var(--color-purple-dark);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.createButton {
+  padding: 0.625rem 1.25rem;
+  background: linear-gradient(135deg, var(--color-green) 0%, var(--color-teal) 100%);
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.createButton:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.loading,
+.error,
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.empty a {
+  color: var(--color-purple-dark);
+}
+
+/* Task List */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  margin-bottom: 0.625rem;
+  transition: all 0.2s;
+  background: var(--surface);
+}
+
+.listItem:hover {
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-green);
+}
+
+.taskLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.taskInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.taskTitle {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.assignees {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.stateBadge {
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stateTodo {
+  background: var(--color-teal);
+  color: var(--text-on-accent);
+}
+
+.stateInProgress,
+.stateinprogress {
+  background: var(--color-purple);
+  color: var(--text-on-accent);
+}
+
+.stateDone,
+.statedone {
+  background: var(--color-green);
+  color: var(--text-on-accent);
+}
+
+/* Form Styles */
+.form {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-overlay);
+  padding: 2rem;
+}
+
+.formError {
+  background: var(--color-pink);
+  color: var(--text-on-accent);
+  padding: 0.875rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.formGroup {
+  margin-bottom: 1.25rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.formGroup input,
+.formGroup textarea,
+.formGroup select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus,
+.formGroup select:focus {
+  outline: none;
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--color-green);
+}
+
+.itemMetadata {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-weight: normal;
+  margin-left: 0.25rem;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.itemCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: all 0.2s;
+}
+
+.itemCard:hover {
+  border-color: var(--color-green);
+  background: var(--surface-sunken);
+}
+
+.itemCard .checkboxLabel {
+  margin: 0;
+}
+
+.instructionInput {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  margin-left: 1.5rem;
+  background: var(--surface);
+}
+
+.instructionInput:focus {
+  outline: none;
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.accordionButton {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.accordionButton:hover {
+  background: var(--surface-sunken);
+  border-color: var(--color-green);
+}
+
+.accordionButton:focus {
+  outline: none;
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.accordionChevron {
+  display: inline-block;
+  transition: transform 0.2s;
+  color: var(--color-text-muted);
+}
+
+.accordionChevron.expanded {
+  transform: rotate(180deg);
+}
+
+.selectedValue {
+  color: var(--color-green);
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+.accordionContent {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accordionContent select {
+  width: 100%;
+  margin: 0;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.cancelButton {
+  padding: 0.75rem 1.5rem;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancelButton:hover {
+  background: var(--color-border);
+}
+
+.submitButton {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-green) 0%, var(--color-teal) 100%);
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.submitButton:disabled {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Task Detail */
+.detailCard {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-overlay);
+  padding: 2rem;
+}
+
+.detailTitle {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  color: var(--color-text);
+}
+
+.detailMeta {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.typeBadge {
+  padding: 0.25rem 0.625rem;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+.section {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.detailList {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.detailList dt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.detailList dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.stateUpdate {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.stateSelect {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.stateSelect:focus {
+  outline: none;
+  border-color: var(--color-purple);
+}
+
+.updateButton {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-mauve) 100%);
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.updateButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.updateButton:disabled {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.deleteButton {
+  padding: 0.5rem 1rem;
+  background: var(--color-pink);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: var(--color-pink-dark);
+}
+
+.deleteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .stateUpdate {
+    flex-direction: column;
+  }
+
+  .detailList {
+    grid-template-columns: 1fr;
+  }
+
+  .detailList dt {
+    margin-top: 0.5rem;
+  }
+}

@@ -1,0 +1,73 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hint {
+  font-size: var(--font-size-xs);
+  color: var(--text-subtle);
+}
+
+.errorText {
+  font-size: var(--font-size-xs);
+  color: var(--danger);
+}
+
+.control {
+  width: 100%;
+  min-height: var(--control-h-md);
+  padding: 0 calc(var(--control-px) * 0.75);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast);
+}
+.control::placeholder {
+  color: var(--text-subtle);
+}
+.control:hover {
+  border-color: var(--text-subtle);
+}
+.control:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.control[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+textarea.control {
+  min-height: calc(var(--control-h-md) * 2.4);
+  padding: var(--space-sm) calc(var(--control-px) * 0.75);
+  resize: vertical;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}

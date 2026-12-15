@@ -1,0 +1,119 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--control-h-md);
+  padding: 0 var(--control-px);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sm {
+  min-height: var(--control-h-sm);
+  padding: 0 calc(var(--control-px) * 0.75);
+  font-size: var(--font-size-sm);
+}
+
+.lg {
+  min-height: var(--control-h-lg);
+  padding: 0 calc(var(--control-px) * 1.25);
+  font-size: var(--font-size-base);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.soft {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.soft:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+.ghost:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.danger {
+  background: var(--danger);
+  color: var(--text-on-accent);
+}
+.danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.link {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent-text);
+  font-weight: 500;
+}
+.link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.icon {
+  width: var(--control-h-md);
+  padding: 0;
+}
+.icon.sm {
+  width: var(--control-h-sm);
+}
+.icon.lg {
+  width: var(--control-h-lg);
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

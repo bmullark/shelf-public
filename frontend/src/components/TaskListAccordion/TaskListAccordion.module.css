@@ -1,0 +1,155 @@
+/* List Group Container */
+.listGroup {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.listGroup:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.listGroup.completed {
+  background: var(--surface-sunken);
+  opacity: 0.6;
+  border-color: var(--border-strong);
+}
+
+.listGroup.completed:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+/* Header */
+.listGroupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--surface);
+}
+
+/* Group Checkbox */
+.listGroupCheckbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.listGroupCheckbox input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.listGroupCheckbox .checkmark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  transition: all 0.2s;
+}
+
+.listGroupCheckbox input[type="checkbox"]:checked ~ .checkmark {
+  background: var(--accent-soft);
+}
+
+.listGroupCheckbox input[type="checkbox"]:checked ~ .checkmark::after {
+  content: '✓';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.listGroupCheckbox input[type="checkbox"]:indeterminate ~ .checkmark {
+  background: var(--accent-soft);
+}
+
+.listGroupCheckbox input[type="checkbox"]:indeterminate ~ .checkmark::after {
+  content: '−';
+  position: absolute;
+  left: 5px;
+  top: -2px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Toggle Button */
+.listGroupToggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  font-family: inherit;
+}
+
+.listGroupToggle:hover .listGroupName {
+  color: var(--success);
+}
+
+.listGroupName {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  font-size-adjust: var(--heading-size-adjust, none);
+  letter-spacing: var(--heading-tracking);
+  font-size: 1rem;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.listGroup.completed .listGroupName {
+  text-decoration: line-through;
+  color: var(--text-subtle);
+}
+
+.listGroupType {
+  font-size: 0.7rem;
+  color: var(--text-subtle);
+  background: var(--accent-soft);
+  padding: 0.125rem 0.5rem;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
+
+.listGroupCount {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  background: var(--surface-sunken);
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+  margin-left: auto;
+}
+
+.chevron {
+  font-size: 0.875rem;
+  color: var(--text-subtle);
+  transition: transform 0.2s;
+}
+
+.chevron.expanded {
+  transform: rotate(180deg);
+}
+
+/* Items Container */
+.listGroupItems {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.5rem;
+}

@@ -1,0 +1,20 @@
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg, 24px);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-sm, 0.5rem);
+}
+
+.newEvent {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-lg, 12px);
+  background: var(--color-purple);
+  color: var(--text-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}

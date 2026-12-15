@@ -1,0 +1,135 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 128px repeat(7, minmax(96px, 1fr));
+  gap: var(--space-xs);
+  min-width: 820px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 var(--space-xs);
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.headToday {
+  color: var(--accent-text);
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-xs);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.routines {
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 64px;
+  padding: var(--space-xs);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-sunken);
+}
+
+.cellToday {
+  border-color: var(--accent);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.item > button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.done {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.checkBadge {
+  align-self: flex-start;
+  margin-left: var(--space-sm);
+}
+
+.rotaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--border-width) solid var(--border);
+  font-size: var(--font-size-sm);
+}
+
+.rotaRow:last-child {
+  border-bottom: none;
+}
+
+.rotaWho {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.order {
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--font-size-sm);
+}
+
+.rotaList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

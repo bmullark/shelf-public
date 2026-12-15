@@ -1,0 +1,107 @@
+.taskItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--surface);
+  border-radius: 6px;
+  margin-bottom: 0.375rem;
+  transition: background 0.2s;
+}
+
+.taskItem:last-child {
+  margin-bottom: 0;
+}
+
+.taskItem:hover {
+  background: var(--surface-sunken);
+}
+
+.taskItem.completed {
+  background: var(--surface-sunken);
+  opacity: 0.6;
+}
+
+.taskItem.completed:hover {
+  background: var(--surface-sunken);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.checkbox input[type="checkbox"]:checked ~ .checkmark {
+  background: var(--accent-soft);
+}
+
+.checkbox input[type="checkbox"]:checked ~ .checkmark::after {
+  content: '✓';
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.checkbox input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
+.taskContent {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.taskTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.taskItem.completed .taskTitle {
+  text-decoration: line-through;
+  color: var(--text-subtle);
+}
+
+.taskContent:hover .taskTitle {
+  color: var(--success);
+}
+
+.taskItem.completed .taskContent:hover .taskTitle {
+  color: var(--text-subtle);
+}
+
+.userAvatars {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  flex-shrink: 0;
+}

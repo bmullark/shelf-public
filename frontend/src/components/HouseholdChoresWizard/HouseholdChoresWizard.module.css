@@ -1,0 +1,565 @@
+.wizard {
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.wizardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.closeButton {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--color-bg-secondary);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.closeButton:hover {
+  background: var(--color-border);
+}
+
+.templateInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.templateIcon {
+  font-size: 1.5rem;
+}
+
+.templateName {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+/* Step Indicator */
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stepDot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.stepDot span:first-child {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.stepDot.active span:first-child {
+  background: var(--color-purple);
+  color: var(--text-on-accent);
+}
+
+.stepLabel {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.stepDot.active .stepLabel {
+  color: var(--color-purple);
+  font-weight: 600;
+}
+
+.stepLine {
+  width: 40px;
+  height: 2px;
+  background: var(--color-border);
+  margin: 0 0.5rem;
+}
+
+/* Wizard Body */
+.wizardBody {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 100px;
+}
+
+.stepContent {
+  padding: 1.5rem 1rem;
+}
+
+.stepContent h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.stepDescription {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.sectionTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* Sharing Step */
+.nameInput {
+  margin-bottom: 1rem;
+}
+
+.nameInput label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-secondary);
+}
+
+.nameInput input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.nameInput input:focus {
+  outline: none;
+  border-color: var(--color-purple);
+}
+
+.searchInput {
+  margin-bottom: 1rem;
+}
+
+.searchInput input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.searchInput input:focus {
+  outline: none;
+  border-color: var(--color-purple);
+}
+
+.searchResults,
+.contactsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.userItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  width: 100%;
+}
+
+.userItem:hover {
+  border-color: var(--color-purple);
+}
+
+.userItem.selected {
+  border-color: var(--color-purple);
+  background: var(--accent-soft);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.userName {
+  font-weight: 500;
+}
+
+.userEmail {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.checkmark {
+  color: var(--color-purple);
+  font-size: 1.25rem;
+}
+
+.selectedSummary {
+  padding: 0.75rem;
+  background: var(--color-teal);
+  color: var(--text-on-accent);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+/* Rooms Step */
+.roomsList,
+.customRoomsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.roomItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+}
+
+.roomInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.roomIcon {
+  font-size: 1.5rem;
+}
+
+.roomName {
+  font-weight: 500;
+}
+
+.roomCounter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.counterButton {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--color-border);
+  background: var(--surface);
+  border-radius: 50%;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.counterButton:hover:not(:disabled) {
+  border-color: var(--color-purple);
+  color: var(--color-purple);
+}
+
+.counterButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.counterValue {
+  font-size: 1.125rem;
+  font-weight: 600;
+  min-width: 24px;
+  text-align: center;
+}
+
+.addCustomRoom {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.addCustomRoom input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.addCustomRoom input:focus {
+  outline: none;
+  border-color: var(--color-purple);
+}
+
+.addCustomRoom button {
+  padding: 0.75rem 1.25rem;
+  background: var(--color-purple);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.addCustomRoom button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tasks Step */
+.tasksHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.taskActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.selectAllButton {
+  padding: 0.375rem 0.75rem;
+  background: var(--color-bg-secondary);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.selectAllButton:hover {
+  background: var(--color-border);
+}
+
+.selectedCount {
+  padding: 0.5rem 0.75rem;
+  background: var(--color-teal);
+  color: var(--text-on-accent);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.taskGroup {
+  margin-bottom: 1.5rem;
+}
+
+.taskGroupTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.instanceCount {
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.tasksList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.taskItem {
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.taskHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+.taskCheckbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--color-purple);
+}
+
+.taskInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.taskTitle {
+  display: block;
+  font-weight: 500;
+}
+
+.taskMeta {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.125rem;
+}
+
+.expandButton {
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+}
+
+.taskDetails {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+}
+
+.taskDescription {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin: 0.75rem 0;
+}
+
+.customizeRow {
+  display: flex;
+  gap: 1rem;
+}
+
+.customizeRow label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.customizeRow input,
+.customizeRow select {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.customizeRow input {
+  width: 80px;
+}
+
+/* Footer */
+.wizardFooter {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: var(--surface);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  z-index: 10;
+}
+
+.backButton {
+  padding: 0.875rem 1.5rem;
+  background: var(--color-bg-secondary);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  background: var(--color-border);
+}
+
+.nextButton,
+.createButton {
+}
+
+
+
+.errorMessage {
+  position: fixed;
+  bottom: 80px;
+  left: 1rem;
+  right: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-pink);
+  color: var(--text-on-accent);
+  border-radius: 8px;
+  text-align: center;
+  z-index: 11;
+}
+
+.loading,
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (min-width: 600px) {
+  .wizardFooter {
+    max-width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

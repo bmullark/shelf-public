@@ -1,0 +1,21 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+  padding: var(--space-md);
+  background: transparent;
+  border: 1px dashed var(--color-primary-600);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-semibold);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-600);
+  cursor: pointer;
+  transition: background var(--transition-standard);
+}
+
+.button:hover {
+  background: var(--color-primary-100);
+}

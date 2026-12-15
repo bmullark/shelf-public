@@ -1,0 +1,1 @@
+export { WorkoutHistory } from './WorkoutHistory';

@@ -1,0 +1,164 @@
+{
+  "name": "Wedding RSVPs → indy-kitty guest list",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wedding-rsvp",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "name": "RSVP saved",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "wedding-rsvp",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Wedding site webhook secret"
+        }
+      },
+      "notes": "The wedding site calls this (RSVP_WEBHOOK_URL) each time a party replies."
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "name": "Every hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        220
+      ],
+      "notes": "Full sync: adds new guests, shows unanswered ones, and repairs anything a missed webhook left behind."
+    },
+    {
+      "parameters": {
+        "url": "https://wedding.example.com/api/integrations/parties",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "name": "Fetch all parties",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        220
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Wedding site integration token"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Code for the \"Map to guest rows\" node in wedding-rsvp-sync.workflow.json.\n// Kept here so it can be tested; buildWorkflow.js copies it into the workflow.\n//\n// Input: either the wedding site's webhook call ({ body: { event, party } }) or\n// its full export ({ parties: [...] }). Output: batches of indy-kitty guest rows\n// for PUT /api/integrations/guests.\nconst BATCH_SIZE = 500;\n\n// SQLite's datetime('now') is UTC without a zone (\"2026-12-04 10:00:00\").\nconst toIso = (value) => {\n  if (!value) return null;\n  const date = new Date(value.includes('T') ? value : `${value.replace(' ', 'T')}Z`);\n  return Number.isNaN(date.getTime()) ? null : date.toISOString();\n};\n\nconst statusOf = (attending) => (attending === true ? 'yes' : attending === false ? 'no' : 'pending');\n\nconst guests = [];\nfor (const item of $input.all()) {\n  const parties = item.json.body?.party ? [item.json.body.party] : item.json.parties ?? [];\n  for (const party of parties) {\n    for (const guest of party.guests ?? []) {\n      guests.push({\n        externalId: `wedding-guest-${guest.id}`,\n        name: `${guest.firstName} ${guest.lastName}`.trim(),\n        status: statusOf(guest.attending),\n        party: party.name ?? null,\n        dayAfter: guest.attending === true && Boolean(guest.attendingDayAfter),\n        dietary: guest.dietary || null,\n        note: party.message || null,\n        respondedAt: toIso(party.respondedAt),\n      });\n    }\n  }\n}\n\nconst batches = [];\nfor (let i = 0; i < guests.length; i += BATCH_SIZE) {\n  batches.push({ json: { guests: guests.slice(i, i + BATCH_SIZE) } });\n}\nreturn batches;\n"
+      },
+      "name": "Map to guest rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "https://api.mullark.ie/api/integrations/guests",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "name": "Upsert into indy-kitty",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "indy-kitty guest list token"
+        }
+      },
+      "notes": "Idempotent: unchanged guests are skipped. Responds with { received, created, updated, unchanged }.",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "RSVP saved": {
+      "main": [
+        [
+          {
+            "node": "Map to guest rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every hour": {
+      "main": [
+        [
+          {
+            "node": "Fetch all parties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch all parties": {
+      "main": [
+        [
+          {
+            "node": "Map to guest rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map to guest rows": {
+      "main": [
+        [
+          {
+            "node": "Upsert into indy-kitty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

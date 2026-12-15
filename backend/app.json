@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "97e3e475-b4e1-40f8-a28a-599ded53d848"
+      }
+    },
+    "owner": "bmullark",
+    "slug": "shelf"
+  }
+}

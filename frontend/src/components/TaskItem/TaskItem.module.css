@@ -1,0 +1,143 @@
+.taskItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  margin-bottom: 5px;
+}
+
+.taskItem:hover {
+  box-shadow: var(--shadow-card);
+  border-color: var(--border-strong);
+}
+
+.taskItem.done {
+  background: var(--surface);
+  opacity: 0.8;
+}
+
+.checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  transition: all 0.2s;
+}
+
+.checkbox:hover .checkmark {
+  border-color: var(--accent);
+}
+
+.checkbox input:checked ~ .checkmark {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+}
+
+.checkmark::after {
+  content: '';
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--border);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox input:checked ~ .checkmark::after {
+  display: block;
+}
+
+.taskContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.strikethrough {
+  text-decoration: line-through;
+  color: var(--text-subtle);
+}
+
+.meta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+.type {
+  background: var(--surface-sunken);
+  padding: 0.125rem 0.5rem;
+  border-radius: 10px;
+}
+
+.assignees {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stateBadge {
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.todo {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.inprogress {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.done {
+  background: var(--accent-soft);
+  color: var(--text);
+}

@@ -1,0 +1,103 @@
+.exercises {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.exercise {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.exercise:last-child {
+  border-bottom: none;
+}
+
+.exerciseMuted .exerciseName {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.label {
+  min-width: 28px;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.exerciseBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.exerciseHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.exerciseName {
+  font-weight: 600;
+}
+
+.volume {
+  margin-left: auto;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.prescribed {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.sets {
+  width: 100%;
+  max-width: 420px;
+  margin-top: var(--space-xs);
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.sets th,
+.sets td {
+  padding: 4px var(--space-sm) 4px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.sets th {
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+}
+
+.setIncomplete td {
+  color: var(--color-text-tertiary);
+  text-decoration: line-through;
+}
+
+.notes {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

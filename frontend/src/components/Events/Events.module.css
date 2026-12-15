@@ -1,0 +1,189 @@
+.section {
+  margin-bottom: var(--spacing-lg, 1.5rem);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--spacing-sm, 0.5rem);
+  font-size: var(--font-size-base, 1rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-text);
+}
+
+.dayLabel {
+  margin: var(--spacing-md, 1rem) 0 var(--spacing-xs, 0.25rem);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-text-secondary);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs, 0.25rem);
+}
+
+.card {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--radius-lg, 12px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border, var(--color-border));
+  overflow: hidden;
+}
+
+.cardCancelled {
+  opacity: 0.6;
+}
+
+.rail {
+  width: 4px;
+  flex-shrink: 0;
+}
+
+.cardBody {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-sm, 0.5rem) var(--spacing-md, 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.timeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+}
+
+.timeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--color-purple);
+  color: var(--text-on-accent);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.status {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.title {
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titleStruck {
+  text-decoration: line-through;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  padding-right: var(--spacing-sm, 0.5rem);
+}
+
+.prompt {
+  padding: var(--spacing-md, 1rem);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border, var(--color-border));
+  margin-bottom: var(--spacing-xs, 0.25rem);
+}
+
+.promptText {
+  margin: 0 0 var(--spacing-sm, 0.5rem);
+  color: var(--color-text);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.promptRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm, 0.5rem);
+  padding: 2px 0;
+  color: var(--color-text);
+}
+
+.button {
+  padding: 0.25rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--color-purple);
+  color: var(--text-on-accent);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ghostButton {
+
+}
+
+.dangerButton {
+
+}
+
+.actionsPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm, 0.5rem);
+  padding: var(--spacing-sm, 0.5rem) var(--spacing-md, 1rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.input,
+.select {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.empty {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.check {
+  color: var(--color-purple);
+  font-weight: 700;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
+.note {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+}

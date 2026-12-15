@@ -1,0 +1,501 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+
+.loading,
+.error {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.sectionIcon {
+  font-size: 1.25rem;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 2px dashed var(--border);
+}
+
+.emptyMessage {
+  color: var(--text-subtle);
+  font-size: 0.9375rem;
+  margin: 0 0 1rem 0;
+}
+
+/* Midway between the events and pinned lists: above is the rows' 0.5rem gap + 2rem,
+   below 0.5rem + the section's 2rem margin. */
+.planDay {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0 0.5rem;
+}
+
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pinnedLists {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.expandableList {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.listHeader:hover {
+  background: var(--surface-sunken);
+}
+
+.listName {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.listCount {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  background: var(--surface-sunken);
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+  margin-right: 0.75rem;
+}
+
+.chevron {
+  font-size: 0.875rem;
+  color: var(--text-subtle);
+  transition: transform 0.2s;
+}
+
+.chevron.expanded {
+  transform: rotate(180deg);
+}
+
+.listTasks {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.emptyList {
+  color: var(--text-subtle);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 0.5rem;
+  margin: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.sectionHeader .sectionTitle {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editButton {
+
+}
+
+
+.viewAllLink {
+  font-size: 0.875rem;
+  color: var(--success);
+  text-decoration: none;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+}
+
+.viewListLink {
+  display: block;
+  text-align: center;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--success);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.viewListLink:hover {
+  text-decoration: underline;
+}
+
+.listType {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  background: var(--accent-soft);
+  padding: 0.125rem 0.5rem;
+  border-radius: 8px;
+  margin-left: 0.5rem;
+  text-transform: capitalize;
+}
+
+.quickLinks {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.quickLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.quickLink:hover {
+  background: var(--surface-sunken);
+  border-color: var(--border-strong);
+}
+
+/* Task Item Styles */
+.taskItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.taskItem:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+/* Custom Checkbox */
+.checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  transition: all 0.2s;
+}
+
+.checkbox input[type="checkbox"]:checked ~ .checkmark {
+  background: var(--accent-soft);
+}
+
+.checkbox input[type="checkbox"]:checked ~ .checkmark::after {
+  content: '✓';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.taskContent {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.taskTitle {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.taskContent:hover .taskTitle {
+  color: var(--success);
+}
+
+.inProgressBadge {
+  padding: 0.25rem 0.5rem;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Plan Group Styles */
+.planGroup {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.planGroup:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.planGroupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--surface);
+}
+
+.planGroupToggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  font-family: inherit;
+}
+
+.planGroupToggle:hover .planGroupName {
+  color: var(--success);
+}
+
+.planGroupName {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.planGroupType {
+  font-size: 0.7rem;
+  color: var(--text-subtle);
+  background: var(--accent-soft);
+  padding: 0.125rem 0.5rem;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
+
+.planGroupCount {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  background: var(--surface-sunken);
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+  margin-left: auto;
+}
+
+.planGroupItems {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.5rem;
+}
+
+.planGroupItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--surface);
+  border-radius: 6px;
+  margin-bottom: 0.375rem;
+  transition: background 0.2s;
+}
+
+.planGroupItem:last-child {
+  margin-bottom: 0;
+}
+
+.planGroupItem:hover {
+  background: var(--surface-sunken);
+}
+
+.planGroupItem .taskTitle {
+  font-size: 0.875rem;
+}
+
+.planGroupItem .checkmark {
+  width: 18px;
+  height: 18px;
+}
+
+/* Completed Task Styles */
+.completedTask {
+  background: var(--surface-sunken) !important;
+  opacity: 0.7;
+}
+
+.completedTask .taskTitle {
+  text-decoration: line-through;
+  color: var(--text-subtle) !important;
+}
+
+.completedTask .taskContent {
+  pointer-events: none;
+}
+
+.completedTask .checkmark {
+  border-color: var(--border-strong);
+}
+
+.completedTask input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
+.weekPrompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.weekPrompt span {
+  flex: 1;
+}
+
+.weekPrompt:hover {
+  border-color: var(--success);
+}
+
+.fromWeek {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fromWeekLabel {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-subtle);
+}
+
+.fromWeekRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+

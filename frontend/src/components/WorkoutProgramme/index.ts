@@ -1,0 +1,1 @@
+export { WorkoutProgrammeView } from './WorkoutProgrammeView';

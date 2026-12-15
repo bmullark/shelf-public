@@ -1,0 +1,71 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  text-align: left;
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-standard), background var(--transition-standard);
+}
+
+.option:hover {
+  border-color: var(--color-primary-600);
+}
+
+.selected {
+  background: var(--color-primary-100);
+  border: 2px solid var(--color-primary-600);
+}
+
+/* The selected chip flips to a light (primary-100) background, so its text must
+   invert to dark tokens to stay readable against the otherwise-dark theme. */
+.selected .optionTitle {
+  color: var(--color-text-inverse);
+}
+
+.selected .optionDescription {
+  color: var(--color-neutral-700);
+}
+
+.optionTitle {
+  font-family: var(--font-family-semibold);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.optionDescription {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.circuitSettings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-background-primary);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 560px) {
+  .options,
+  .circuitSettings {
+    grid-template-columns: 1fr;
+  }
+}

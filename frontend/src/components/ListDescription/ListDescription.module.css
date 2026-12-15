@@ -1,0 +1,8 @@
+.description {
+  margin: var(--space-sm) 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+  white-space: pre-line;
+  max-width: 60ch;
+}

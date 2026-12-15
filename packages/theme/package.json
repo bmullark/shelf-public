@@ -1,0 +1,26 @@
+{
+  "name": "@indy-kitty/theme",
+  "version": "0.4.0",
+  "description": "Themeable design tokens, role/shape tokens and presets + ThemeProvider for the shared RN design system.",
+  "license": "UNLICENSED",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "react-native": "src/index.ts",
+  "sideEffects": false,
+  "files": [
+    "src",
+    "!src/**/*.test.*"
+  ],
+  "scripts": {
+    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "type-check": "tsc --noEmit",
+    "test": "jest --passWithNoTests"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "typescript": "^5.3.3"
+  }
+}

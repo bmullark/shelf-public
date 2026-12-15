@@ -1,0 +1,486 @@
+/* ==========================================
+   Shared Styles
+   Reusable utility classes and component patterns
+   ========================================== */
+
+/* ==================== */
+/* Container Layouts    */
+/* ==================== */
+
+.pageContainer {
+  max-width: var(--max-width-md);
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+.pageContainerWide {
+  max-width: var(--max-width-lg);
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+  color: var(--color-text);
+}
+
+/* ==================== */
+/* Buttons              */
+/* ==================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btnPrimary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 1px solid var(--border);
+  font-weight: var(--font-weight-bold);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-neon);
+  border-color: var(--border-strong);
+}
+
+.btnSecondary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 1px solid var(--border);
+  font-weight: var(--font-weight-semibold);
+}
+
+.btnSecondary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.btnDanger {
+  background: var(--color-pink);
+  color: var(--color-error-text);
+}
+
+.btnDanger:hover:not(:disabled) {
+  background: var(--color-pink-dark);
+}
+
+.btnAccent {
+  background: var(--gradient-purple-mauve);
+  color: var(--text-on-accent);
+}
+
+.btnAccent:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-purple);
+}
+
+.btnSmall {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+}
+
+.btnLarge {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-size: var(--font-size-md);
+}
+
+/* ==================== */
+/* Frosted Glass        */
+/* ==================== */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+}
+
+.glassLight {
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+.glassDark {
+  background: var(--glass-bg-dark);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+.glassHover:hover {
+  background: var(--glass-bg-light);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-neon);
+}
+
+/* ==================== */
+/* Cards                */
+/* ==================== */
+
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-2xl);
+}
+
+.cardBordered {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-base);
+}
+
+.cardBordered:hover {
+  box-shadow: var(--shadow-neon);
+  border-color: var(--border-strong);
+  background: var(--glass-bg-light);
+}
+
+/* ==================== */
+/* Badges               */
+/* ==================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgeTeal {
+  background: var(--color-teal);
+  color: var(--text-on-accent);
+}
+
+.badgeGreen {
+  background: var(--color-green);
+  color: var(--text-on-accent);
+}
+
+.badgePurple {
+  background: var(--color-purple);
+  color: var(--text-on-accent);
+}
+
+.badgePink {
+  background: var(--color-pink);
+  color: var(--text-on-accent);
+}
+
+.badgeMauve {
+  background: var(--color-mauve);
+  color: var(--text);
+}
+
+.badgeNeutral {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+}
+
+/* ==================== */
+/* Forms                */
+/* ==================== */
+
+.form {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-2xl);
+}
+
+.formGroup {
+  margin-bottom: var(--spacing-xl);
+}
+
+.formLabel {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+}
+
+.formInput,
+.formTextarea,
+.formSelect {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 2px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-md);
+  box-sizing: border-box;
+  transition: all var(--transition-base);
+  background: var(--glass-bg-dark);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--color-text);
+}
+
+.formInput::placeholder,
+.formTextarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.formInput:focus,
+.formTextarea:focus,
+.formSelect:focus {
+  outline: none;
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--glass-bg);
+}
+
+.formError {
+  background: var(--color-pink);
+  color: var(--color-error-text);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-lg);
+}
+
+.formHint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-xs);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ==================== */
+/* Checkbox & Radio     */
+/* ==================== */
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) 0;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-weight: var(--font-weight-normal);
+  cursor: pointer;
+}
+
+.checkboxLabel input[type="checkbox"],
+.checkboxLabel input[type="radio"] {
+  width: auto;
+  accent-color: var(--color-green);
+}
+
+/* ==================== */
+/* States               */
+/* ==================== */
+
+.stateLoading,
+.stateError,
+.stateEmpty {
+  text-align: center;
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  color: var(--color-text-secondary);
+}
+
+.stateError {
+  color: var(--color-pink-dark);
+}
+
+.stateEmpty a {
+  color: var(--color-purple-dark);
+}
+
+/* ==================== */
+/* Links                */
+/* ==================== */
+
+.link {
+  color: var(--color-purple-dark);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.backLink {
+  color: var(--color-purple-dark);
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+/* ==================== */
+/* Section              */
+/* ==================== */
+
+.section {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.sectionTitle {
+  margin: 0 0 var(--spacing-md);
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ==================== */
+/* Lists                */
+/* ==================== */
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--spacing-md);
+  transition: all var(--transition-base);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.listItem:hover {
+  box-shadow: var(--shadow-neon);
+  border-color: var(--border-strong);
+  background: var(--glass-bg-light);
+}
+
+/* ==================== */
+/* Utilities            */
+/* ==================== */
+
+.textMuted {
+  color: var(--color-text-muted);
+}
+
+.textSecondary {
+  color: var(--color-text-secondary);
+}
+
+.textSmall {
+  font-size: var(--font-size-sm);
+}
+
+.textCenter {
+  text-align: center;
+}
+
+.flexBetween {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flexCenter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flexGap {
+  gap: var(--spacing-md);
+}
+
+.strikethrough {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ==================== */
+/* Responsive           */
+/* ==================== */
+
+@media (max-width: 600px) {
+  .pageContainer {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+}

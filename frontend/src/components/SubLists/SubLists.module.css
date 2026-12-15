@@ -1,0 +1,172 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md);
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.head:hover {
+  background: var(--surface-hover);
+  border-radius: var(--radius-card);
+}
+
+.icon {
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.muted {
+  color: var(--text-subtle);
+  flex-shrink: 0;
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progressLabel {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.bar {
+  height: 4px;
+  border-radius: var(--radius-chip);
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.body {
+  padding: 0 var(--space-md) var(--space-sm);
+  border-top: var(--border-width) solid var(--border);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+.item input {
+  accent-color: var(--accent);
+}
+
+.itemTitle {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.itemTitle:hover {
+  color: var(--accent-text);
+}
+
+.itemDone {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.addRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+}
+
+.addInput {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-xs) 0;
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.addInput::placeholder {
+  color: var(--text-subtle);
+}
+
+.addInput:focus {
+  outline: none;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--space-sm);
+  font-size: var(--font-size-xs);
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent-text);
+  cursor: pointer;
+  text-decoration: none;
+}

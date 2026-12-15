@@ -1,0 +1,88 @@
+.section {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.buckets {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bucket,
+.bucketActive {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bucketActive {
+  border-color: var(--color-purple);
+  background: var(--color-purple);
+  color: var(--text-on-accent);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card:disabled {
+  cursor: default;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-purple);
+}
+
+.title {
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.hint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-purple);
+}
+
+.icon {
+  font-size: 1.125rem;
+  color: var(--color-purple);
+}

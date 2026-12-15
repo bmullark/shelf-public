@@ -1,0 +1,229 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.toolbar > select {
+  width: auto;
+  min-width: 160px;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  max-width: 320px;
+  color: var(--text-subtle);
+}
+
+.search > svg {
+  position: absolute;
+  left: var(--space-sm);
+  pointer-events: none;
+}
+
+.search > input {
+  padding-left: calc(var(--space-sm) + 20px);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  padding: var(--space-sm);
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: var(--border-width) solid var(--border);
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: var(--text);
+}
+
+.sortButton:focus-visible,
+.titleLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.titleCell {
+  width: 40%;
+}
+
+.titleLink {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.listCell a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.listCell a:hover {
+  color: var(--accent-text);
+}
+
+.rowDone .titleLink {
+  color: var(--text-subtle);
+  text-decoration: line-through;
+}
+
+.stateSelect {
+  width: auto;
+  min-height: var(--control-h-sm);
+  font-size: var(--font-size-sm);
+}
+
+.dateInput {
+  width: auto;
+  min-height: var(--control-h-sm);
+  font-size: var(--font-size-sm);
+}
+
+.overdue {
+  color: var(--danger);
+}
+
+.assigneeTrigger {
+  max-width: 220px;
+  overflow: hidden;
+  padding: var(--space-xs);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.assigneeTrigger:hover,
+.assigneeTrigger[aria-expanded='true'] {
+  border-color: var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.assigneeTrigger:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.assigneePanel {
+  position: fixed;
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 240px;
+  max-height: min(360px, 60vh);
+  margin: 0;
+  padding: var(--space-sm);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-overlay);
+  color: var(--text);
+}
+
+.assigneeLegend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assigneeOptions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  overflow-y: auto;
+}
+
+.assigneeEmpty {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 760px) {
+  .listCell,
+  .peopleCell {
+    display: none;
+  }
+
+  .search {
+    max-width: none;
+  }
+}

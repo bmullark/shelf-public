@@ -1,0 +1,223 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 160px;
+  padding: var(--space-sm);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-sunken);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.columnOver {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0 var(--space-xs);
+}
+
+.columnTitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.columnCount {
+  flex: 1;
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.columnAdd {
+  display: inline-flex;
+  padding: var(--space-xs);
+  border: none;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-subtle);
+  cursor: pointer;
+}
+
+.columnAdd:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.columnEmpty {
+  margin: 0;
+  padding: var(--space-lg) var(--space-sm);
+  border: var(--border-width) dashed var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-subtle);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  border-radius: var(--radius-control);
+  touch-action: none;
+}
+
+.cardLink:focus-visible,
+.columnAdd:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.cardDragging {
+  opacity: 0.4;
+}
+
+.cardLink,
+.overlay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  cursor: grab;
+}
+
+.cardLink:hover {
+  border-color: var(--border-strong);
+}
+
+.overlay {
+  box-shadow: var(--shadow-overlay);
+  cursor: grabbing;
+}
+
+.cardTitle {
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+}
+
+.cardTitleDone {
+  color: var(--text-subtle);
+  text-decoration: line-through;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 20px;
+}
+
+.noteCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+}
+
+.avatars {
+  display: flex;
+  margin-left: auto;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-chip);
+  background: var(--surface-sunken);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--transition-base);
+}
+
+.listCard {
+  padding: 0;
+  cursor: default;
+}
+
+.listCardHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+  padding: var(--space-sm);
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: grab;
+}
+
+.listCardHead:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.listCardTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.listCardTitleRow .cardTitle {
+  flex: 1;
+  min-width: 0;
+}
+
+.listCardIcon {
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.listCardProgress {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.listCardChevron {
+  color: var(--text-subtle);
+  flex-shrink: 0;
+}

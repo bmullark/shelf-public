@@ -1,0 +1,86 @@
+/*
+ * Orbitron web fonts (files copied from mobile/assets/fonts).
+ *
+ * Two sets of @font-face declarations:
+ *  1. A single `Orbitron` family across weights 400–900 — for existing web CSS
+ *     that uses `var(--font-family)` (= 'Orbitron') with a numeric font-weight.
+ *  2. Per-weight families ('Orbitron-Regular' … 'Orbitron-Black') — matching the
+ *     shared theme `typography.fontFamily` token names, so themed components that
+ *     use `var(--font-family-bold)` resolve to a real face.
+ */
+
+/* 1. Unified family, weight-mapped */
+@font-face {
+  font-family: 'Orbitron';
+  src: url('./fonts/Orbitron-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron';
+  src: url('./fonts/Orbitron-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron';
+  src: url('./fonts/Orbitron-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron';
+  src: url('./fonts/Orbitron-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron';
+  src: url('./fonts/Orbitron-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron';
+  src: url('./fonts/Orbitron-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. Per-weight families matching theme fontFamily tokens */
+@font-face {
+  font-family: 'Orbitron-Regular';
+  src: url('./fonts/Orbitron-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron-Medium';
+  src: url('./fonts/Orbitron-Medium.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron-SemiBold';
+  src: url('./fonts/Orbitron-SemiBold.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron-Bold';
+  src: url('./fonts/Orbitron-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron-ExtraBold';
+  src: url('./fonts/Orbitron-ExtraBold.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron-Black';
+  src: url('./fonts/Orbitron-Black.ttf') format('truetype');
+  font-display: swap;
+}

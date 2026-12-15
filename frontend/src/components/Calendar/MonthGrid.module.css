@@ -1,0 +1,24 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--border-width);
+  min-width: 640px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--border);
+}
+
+.weekday {
+  padding: var(--space-xs);
+  background: var(--surface);
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: center;
+}

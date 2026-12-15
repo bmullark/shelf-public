@@ -1,7 +1,6 @@
 # Shelf
 
-A daily planner, shared lists and a strength-training log in one app, with a web
-portal for personal trainers. iOS/Android (Expo), web (React) and a Node/MongoDB API
+A collaborative life planner. Create tasks, lists, events and projects, share them with others for joint collaboration or encouragement. Full workout player, logger and planner as workouts are just lists of exercises. As well as a personal trainer client management tool as an entry path for new users. iOS/Android (Expo), web (React) and a Node/MongoDB API
 in one TypeScript monorepo.
 
 ## What it does

@@ -1,0 +1,2 @@
+# shelf-public
+public snapshot
